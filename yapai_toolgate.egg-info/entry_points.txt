@@ -1,0 +1,2 @@
+[console_scripts]
+yapai-mcp-server = yapai_mcp_server:main

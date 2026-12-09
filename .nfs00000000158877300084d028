@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.tanbopiao/yapai-toolgate -->
 # 牙牌 · 工具准入门（yapai-toolgate）
 
 会话级工具 allow-list：智能体只见「在牌」的工具，无牌调用一律拒之门外，并引至正途。纯标准库，零第三方依赖，MIT 协议。

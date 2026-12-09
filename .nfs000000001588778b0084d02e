@@ -1,16 +1,21 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tanbopiao/yapai-toolgate",
-  "description": "牙牌·工具准入门：会话级工具 allow-list。发牌（issue）、验牌（check，deny 附引路提示）、在牌清册（visible_tools）、巡牌清册（audit_log）。纯标准库零依赖。",
-  "version": "0.1.0",
-  "createdAt": "2026-12-09",
-  "updatedAt": "2026-12-09",
-  "registry_type": {
-    "pypi": {
-      "name": "yapai-toolgate"
-    }
+  "title": "Yapai Toolgate",
+  "description": "牙牌·工具准入门MCP：会话级工具allow-list，发牌/验牌/引至正途/巡牌清册，纯标准库零依赖",
+  "repository": {
+    "url": "https://github.com/tanbopiao/yapai-toolgate",
+    "source": "github"
   },
-  "transport": {
-    "type": "stdio"
-  }
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "yapai-toolgate",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
 }
