@@ -77,3 +77,9 @@ python -m unittest discover tests -v   # 单元测试
 ## 许可
 
 MIT
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
