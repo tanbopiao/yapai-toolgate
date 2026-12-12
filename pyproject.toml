@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yapai-toolgate"
-version = "0.1.0"
+version = "0.1.1"
 description = "牙牌·工具准入门：会话级工具 allow-list，发牌/验牌/引至正途/巡牌清册，纯标准库零依赖"
 readme = "README.md"
 requires-python = ">=3.8"

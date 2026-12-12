@@ -30,9 +30,16 @@ def issue_tool(tool_name: str, description: str = "", redirect_hint: str = "") -
 
 @mcp.tool()
 def revoke_tool(tool_name: str) -> Dict[str, Any]:
-    """缴牌：缴回后该工具立即失格。"""
+    """缴牌：缴回后该工具立即失格。无牌可缴时 ok=false 并附 reason=not_issued。"""
     revoked = _roster.revoke(tool_name)
-    return {"ok": revoked, "tool_name": tool_name, "visible_tools": _gate.visible_tools()}
+    result: Dict[str, Any] = {
+        "ok": revoked,
+        "tool_name": tool_name,
+        "visible_tools": _gate.visible_tools(),
+    }
+    if not revoked:
+        result["reason"] = "not_issued"
+    return result
 
 
 @mcp.tool()

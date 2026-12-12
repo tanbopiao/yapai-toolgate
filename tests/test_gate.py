@@ -159,3 +159,20 @@ class TestGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRevokeToolResponse(unittest.TestCase):
+    """服务层缴牌响应：无牌可缴须自解释（评测线改进候选回流）。"""
+
+    def test_revoke_unissued_has_reason(self):
+        from yapai_mcp_server import revoke_tool
+        resp = revoke_tool("never_issued_probe")
+        self.assertFalse(resp["ok"])
+        self.assertEqual(resp["reason"], "not_issued")
+
+    def test_revoke_issued_no_reason(self):
+        from yapai_mcp_server import issue_tool, revoke_tool
+        issue_tool("probe_t9")
+        resp = revoke_tool("probe_t9")
+        self.assertTrue(resp["ok"])
+        self.assertNotIn("reason", resp)
