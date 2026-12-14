@@ -64,6 +64,25 @@ gate.audit_log()              # 每次验牌的留痕
 
 验活方式：调用方接入 `issue` / `check` / `visible_tools` 三接口并留存调用记录（`audit_log`），列入回访名单。
 
+## 瓮城桥接（可选）
+
+牙牌可作为瓮城沙箱（wengcheng-sandbox）工具面的前置验牌层：代码入瓮前先验牌，无牌一律不入瓮。桥接为可选能力，瓮城未安装时牙牌核心功能不受影响（懒加载，双方零依赖核心不变）。
+
+```python
+from yapai_toolgate import ToolGate, ToolRoster
+from yapai_toolgate.wengcheng_bridge import gated_run_snippet
+
+roster = ToolRoster()
+gate = ToolGate(roster)
+roster.issue("wengcheng.run_snippet")  # 发牌后该工具才可入瓮
+
+result = gated_run_snippet(code, gate=gate, tool_name="wengcheng.run_snippet")
+# verdict="deny"：代码不进沙箱，附 reason 与 redirect_hint
+# verdict="allow"：已验牌放行，run 为瓮城执行结果
+```
+
+验牌记录照常写入牙牌 `audit_log`，瓮城侧无需感知牙牌存在。
+
 ## 归属声明
 
 本仓收编 arXiv:2612.04470（TagOut）的机制级理念，检索日期 2026-12-09。实现为本仓独立编写，与原论文作者无隶属关系。

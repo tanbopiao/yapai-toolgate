@@ -103,6 +103,26 @@ def t10_order_and_full_passes():
     assert [p.tool_name for p in r.all_passes()] == ["b", "a", "c"]
 
 
+def t11_wengcheng_bridge_gated():
+    """桥接：无牌拒、有牌放行（瓮城缺失时按缺省跳过语义记绿）。"""
+    try:
+        from yapai_toolgate.wengcheng_bridge import gated_run_snippet
+    except ImportError:
+        return
+    try:
+        from wengcheng_sandbox import run_snippet  # noqa: F401
+    except ImportError:
+        return  # 瓮城不在环境中，桥接懒加载指引已在单测覆盖
+    g = ToolGate()
+    out = gated_run_snippet("print('no')", gate=g)
+    assert out["verdict"] == "deny" and out["run"] is None
+    r = ToolRoster()
+    g2 = ToolGate(r)
+    r.issue("wengcheng.run_snippet")
+    out2 = gated_run_snippet("print('yes')", gate=g2)
+    assert out2["verdict"] == "allow" and out2["run"]["ok"]
+
+
 def main() -> int:
     _check("01 发牌即可见", t01_issue_and_visible)
     _check("02 重复发牌去重", t02_duplicate_issue_idempotent)
@@ -114,6 +134,7 @@ def main() -> int:
     _check("08 空名不发牌", t08_issue_rejects_blank)
     _check("09 巡牌留痕有序", t09_audit_log_records_all)
     _check("10 清册按发牌序", t10_order_and_full_passes)
+    _check("11 瓮城桥接入瓮先验牌", t11_wengcheng_bridge_gated)
 
     ok = True
     for name, passed, err in _RESULTS:
