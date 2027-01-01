@@ -1,6 +1,8 @@
 <!-- mcp-name: io.github.tanbopiao/yapai-toolgate -->
 # 牙牌 · 工具准入门（yapai-toolgate）
 
+[![治理工具链](https://img.shields.io/badge/%E6%B2%BB%E7%90%86%E5%B7%A5%E5%85%B7%E9%93%BE-%E5%8D%81%E4%BA%8C%E4%BB%93%E4%B8%BB%E9%93%BE-blue)](https://www.huodouai.com/whitepaper/governance-toolchain-20261230.html)
+
 > 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 会话级工具 allow-list：智能体只见「在牌」的工具，无牌调用一律拒之门外，并引至正途。纯标准库，零第三方依赖，MIT 协议。
 
